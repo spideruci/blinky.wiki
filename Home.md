@@ -1,4 +1,5 @@
-# BLINKY: Java Source-code-line Instrumenter And Execution Tracer
+# BLINKY
+### Java Source-code-line Instrumenter And Execution Tracer
 
 Welcome to the Blinky wiki!
 
