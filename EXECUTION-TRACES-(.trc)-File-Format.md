@@ -47,12 +47,12 @@ The format for each of the above event-types is stated below.
 - `$switch$`
 
 `<ID>` is a unique id assigned to the log of an method declaration event
-`<DECL_HOST_ID> is `<ID>` value of a method declaration event -- for a method that contains this instruction
-`<LINE_NUMBER>` is the actual line number (within a Java source file) of the executed instruction.
-`<OPCODE>` is the (byte-code) opcode value of the instruction
-`<OPERAND1>` is the value of the first operand to the instruction (may be empty or null)
-`<OPERAND2>` is the value of the second operand to the instruction (may be empty or null) 
-`<OPERAND3>` is the value of the third operand to the instruction (may be empty or null)
+`<DECL_HOST_ID>` is `<ID>` value of a method declaration event -- for a method that contains this instruction  
+`<LINE_NUMBER>` is the actual line number (within a Java source file) of the executed instruction  
+`<OPCODE>` is the (byte-code) opcode value of the instruction  
+`<OPERAND1>` is the value of the first operand to the instruction (may be empty or null)  
+`<OPERAND2>` is the value of the second operand to the instruction (may be empty or null)  
+`<OPERAND3>` is the value of the third operand to the instruction (may be empty or null)  
 
     *<thread-id>*<log-id>,<time>,<object-instance-code>,<source-code-line-number>,<owner-class-name>,<owner-method-name>,<log-family>,<opcode>
 
