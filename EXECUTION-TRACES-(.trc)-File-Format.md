@@ -1,7 +1,58 @@
 **THIS FORMAT IS UNDERGOING MAJOR CHANGES. FOR FURTHER INFORMATION PLEASE CONTACT vpalepu [at] uci [dot] edu **
 
 Execution Traces, for software program runs, are stored in trace files or *.trc files. These traces have been tailored for Java programs.
-Each line in a trace file (.trc) represents the execution of a Java source code instruction and it has the following format:
+
+### Event Types
+Each line in a trace file (.trc) represents one of the three kinds of events:  
+- Method Declaration Event: this means that the instrumentation of a method body has just begun
+- Instruction Event: this means that probe instructions for a certain instruction have been inserted in the enclosing class file, as a part of the instrumentation
+- Instruction Execution Event: this means that a certain instruction just got executed, or is about to be executed.
+
+The format for each of the above event-types is stated below.
+
+#### Method Declaration Event
+
+    $$method$$,<ID>,<NAME>,<OWNER>,<ACCESS>
+
+- $$method$$: is a string literal that indicates the beginning of a method declaration log
+`<ID>` is a unique id assigned to the log of an method declaration event
+`<NAME>` name of the method
+`<OWNER>` owner-class where the method is declared and defined
+`<ACCESS>` an integer value that specifies the access modifiers (e.g. public, static, final, etc) of the method.
+
+    INSTRUCTION_TYPE,ID,DECL_HOST_ID,LINE_NUMBER,OPCODE,OPERAND1,OPERAND2,OPERAND3;
+
+`<INSTRUCTION_TYPE>` is one of the following string literals that gives a human readable indication of the kind of instruction --  
+- `$enter$`
+- `$exit$`
+- `$line$`
+- `$athrow$`
+- `$return$`
+- `$invoke$`
+- `$complete$`
+- `$var$`
+- `$jump$`
+- `$field$`
+- `$iinc$`
+- `$zero$`
+- `$constant$`
+- `$arrayload$`
+- `$arraystore$`
+- `$math$`
+- `$stack$`
+- `$type$`
+- `$compare$`
+- `$arraylen$`
+- `$monitor$`
+- `$switch$`
+
+`<ID>` is a unique id assigned to the log of an method declaration event
+`<DECL_HOST_ID> is `<ID>` value of a method declaration event -- for a method that contains this instruction
+`<LINE_NUMBER>` is the actual line number (within a Java source file) of the executed instruction.
+`<OPCODE>` is the (byte-code) opcode value of the instruction
+`<OPERAND1>` is the value of the first operand to the instruction (may be empty or null)
+`<OPERAND2>` is the value of the second operand to the instruction (may be empty or null) 
+`<OPERAND3>` is the value of the third operand to the instruction (may be empty or null)
 
     *<thread-id>*<log-id>,<time>,<object-instance-code>,<source-code-line-number>,<owner-class-name>,<owner-method-name>,<log-family>,<opcode>
 
@@ -25,13 +76,13 @@ Each line in a trace file (.trc) represents the execution of a Java source code 
 
 #### Negative numbers and their meaning
 
-##### Used as opcodes
-The entry into a method's execution does not have a byte code instruction, and thus no real opcode. So, -2, -3, -5 are opcodes that i have made up identify various kinds of method entries.
+##### Used as Opcodes
+The entry into a method's execution does not have a byte code instruction, and thus no real opcode. So, -1, -2, -3, -4, and -5 are opcodes that identify various kinds of execution events:  
 * **-5** means that the execution has just **entered a constructor's execution**;
+* **-4** means that the execution has just **completed a method's execution**;
 * **-3** means that the execution has just **entered a static method's execution**;
 * **-2** means that the execution has just **entered a regular method's execution**;
+* **-1**, when used as an opcode is used to indicate source code lines.
 
-**-1**, when used as an opcode is used to indicate source code lines.
-
-##### Used as 'unknown' source line number
-**-1 on the other hand means "unknown line number"**. This will show up in "$enter$" or method-entry events, because the bytecode in any class file does not provide the source line number for a method's declaration ... Source Line number mapping in bytecode is available for only executable bytecode.
+##### Used as Source Line Number
+**-1 is also used as "unknown line number"**. This will show up in "$enter$" or method-entry events, because the bytecode in any class file does not provide the source line number for a method's declaration ... Source Line number mapping in bytecode is available for only executable bytecode.
