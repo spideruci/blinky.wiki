@@ -30,10 +30,12 @@ directory.
 3. Run `mvn compile` to do a sanity check. This should make sure that the 
 project source is building properly. Any compilation issues will be best detected
 here. 
-4. There after run `mvn package` to generate the `.jar` file, which can then
-be used as a java-agent in other test-running environments.
+4. There after run `mvn compile && mvn test && mvn package && mvn assembly:single` to generate the `blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar` file (under the `target` directory), which can then be used as a java-agent to instrument and profile executions of software programs that are run with the `java` command.
 
 ### Usage
+
+The following is a basic structure of using `blinky` as a java-agent with the `java` command, to instrument and profile a system-under-analysis:
+`java -Xbootclasspath/p:/path/to/blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar -javaagent:/path/to/blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`
 
 #### Arguments to Blinky's Java Agent
 `xile` ... profiler configuration, to control the kind of traces that are generated  
@@ -52,16 +54,11 @@ Examples:
 `l` will trace only source line execution events, while ignoring the whitelist.  
 `i` will trace only method invocation events, while ignoring the whitelist.
 
-#### Command line Example Usage
-`java -Xbootclasspath/p:/path/to/asm-all-5.0.jar:/path/to/blinky-0.0.1-SNAPSHOT.jar -javaagent:/path/to/blinky-0.0.1-SNAPSHOT.jar=l,whitelist com.example.SystemUnderAnalysis`
-
 #### Junit Support
 In order to run your Junit test cases with Blinky's instrumentation, use Tacoco (http://github.com/spideruci/tacoco).
 *More to come.*
 
 ### [EXECUTION TRACES (.trc) File Format](https://github.com/spideruci/blinky/wiki/EXECUTION-TRACES-(.trc)-File-Format)
-
-
 
 
 ### Authors:
