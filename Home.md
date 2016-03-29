@@ -30,7 +30,7 @@ directory.
 3. Run `mvn compile` to do a sanity check. This should make sure that the 
 project source is building properly. Any compilation issues will be best detected
 here. 
-4. There after run `mvn compile && mvn test && mvn package && mvn assembly:single` to generate the `blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar` file (under the `target` directory), which can then be used as a java-agent to instrument and profile executions of software programs that are run with the `java` command.
+4. There after run `mvn test && mvn package && mvn assembly:single` to generate the `blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar` file (under the `target` directory), which can then be used as a java-agent to instrument and profile executions of software programs that are run with the `java` command.
 
 ### Usage
 
