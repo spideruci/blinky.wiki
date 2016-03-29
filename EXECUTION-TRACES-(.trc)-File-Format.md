@@ -1,6 +1,4 @@
-###### **LAST UPDATED: March 29, 2016.**
-###### _**NOTE**: This format is undergoing constant, minor changes, and as such, is unstable._
-***
+> _**NOTE**: This format is undergoing constant, minor changes, and as such, is unstable._
 
 # Execution Trace Format
 
