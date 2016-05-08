@@ -14,9 +14,11 @@ This instrumenter and execution tracer has the capability to log the execution o
 
 ## EXTERNAL DEPENDENCIES
 
-- ASM: Java Bytecode Manipulation And Ananlysis Framework (http://asm.ow2.org/index.html), v4.0
-- LinLog Layout: (https://github.com/VijayKrishna/linloglayout) ... Run `git clone https://github.com/VijayKrishna/linloglayout.git && mvn compile && mvn install` to start using this as a dependency.
-- Caryatid: (https://github.com/VijayKrishna/caryatid) ... Run `git clone https://github.com/VijayKrishna/caryatid.git && mvn compile && mvn install` to start using this as a dependency.
+- Application Dependencies:  
+  * ASM: Java Bytecode Manipulation And Ananlysis Framework (http://asm.ow2.org/index.html), v5.0  
+- Testing Dependencies:  
+  * Junit (http://junit.org) 4.12  
+  * Mockito (http://mockito.org) 2.0.46-beta  
 
 ## INSTALLATION & USAGE INSTRUCTIONS
 
@@ -27,15 +29,24 @@ To install,
 1. make sure that you have the latest installation of Maven (3.3.3) installed.  
 2. Clone this git project and change into the project's
 directory. 
-3. Run `mvn compile` to do a sanity check. This should make sure that the 
-project source is building properly. Any compilation issues will be best detected
-here. 
-4. There after run `mvn test && mvn package && mvn assembly:single` to generate the `blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar` file (under the `target` directory), which can then be used as a java-agent to instrument and profile executions of software programs that are run with the `java` command.
+3. Run `mvn package`. That's it! This should create three Jar files in the target directory under the blinky-core module (check `blink/blinky-core/target`):
+```
+blinky$ ls blinky-core/target/*jar
+blinky-core/target/blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+blinky-core/target/blinky-core-0.0.1-SNAPSHOT-tests.jar
+blinky-core/target/blinky-core-0.0.1-SNAPSHOT.jar
+```
+
 
 ### Usage
 
+(cont. from the installation instructions from above)
+
+1. Use `blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar` for just about anything, like (typically) when using Blinky as a javaagent for instrumenting and profiling a software programs that are run with the `java` command.
+2. Run `mvn install` to deploy Blinky and its dependencies in your local maven repository when using Blinky as a dependency for other projects. This should run all the unit tests in Blinky Core and Util.
+
 The following is a basic structure of using `blinky` as a java-agent with the `java` command, to instrument and profile a system-under-analysis:
-`java -Xbootclasspath/p:/path/to/blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar -javaagent:/path/to/blinky-0.0.1-SNAPSHOT-jar-with-dependencies.jar=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`
+`java -Xbootclasspath/p:/path/to/blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar -javaagent:/path/to/blinky-core-0.0.1-SNAPSHOT-jar-with-dependencies.jar=<arguments-to-blinky-java-agent> com.example.SystemUnderAnalysis`
 
 #### Arguments to Blinky's Java Agent
 `xile` ... profiler configuration, to control the kind of traces that are generated  
