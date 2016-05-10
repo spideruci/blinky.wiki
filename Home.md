@@ -51,7 +51,9 @@ The following is a basic structure of using `blinky` as a java-agent with the `j
 #### Arguments to Blinky's Java Agent
 `0|A|[xile]` ... profiler configuration, to control the kind of traces that are generated  
 - `0` ... no execution tracing
+
 OR
+
 - `x` stands for method e**x**it events;
 - `i` stands for method **i**nvocation events;
 - `l` stands for source **l**ine execution events;
@@ -63,7 +65,9 @@ OR
 - `c` stands for load **c**onstant instructions, e.g. `LDC`, `ICONST_1`, etc
 - `t` stands for **t**ype instructions, e.g. `CHECKCAST`
 - `s` stands for **s**witch instructions, e.g. `TABLESWITCH` and `LOOKUPSWITCH`
+
 OR
+
 - `A` stands for **A**ll of the Above! (use with great caution!)
 
 `whitelist` ... read a selection of classes, a.k.a. whitelist, to ensure that they are instrumented.
