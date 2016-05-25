@@ -1,6 +1,11 @@
-> _**NOTE**: This format is undergoing constant, minor changes, and as such, is unstable._
+# Execution Traces
+
+Execution traces are saved in ASCII files ending with the extension `.trc`. Following is a detailed description of the format of the traces in the `.trc` files.
+
+
 
 # Execution Trace Format
+> _**NOTE**: This format is undergoing constant, minor changes, and as such, is unstable._
 
 Execution Traces, for software program runs, are stored in trace files or *.trc files. These traces have been tailored for Java programs.
 
