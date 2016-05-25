@@ -5,9 +5,21 @@ Welcome to the Blinky wiki!
 
 Blinky is an instrumenter and execution tracer for software systems that compile to Java Bytecode and target the Java Virtual Machine for execution.
 
+Blinky has the capability to log the execution of any source- or byte-code instruction being executed during a software run. In addition, it also logs auxiliary execution events for the entry, exit and competition of method invocations, method declarations, and compile time source- and byte-code instructions. Execution event logs that indicate method exits may take the form of return or throw instructions.
+
 **Source-code-line**: For the purposes of this project, a "source code line" or a "source code level instruction" is a single executable line of code, delimited by a newline character, within a Java source code file (*.java).
 
-Blinky has the capability to log the execution of any source- or byte-code instruction being executed during a software run. In addition, it also logs auxiliary execution events for the entry, exit and competition of method invocations, method declarations, and compile time source- and byte-code instructions. Execution event logs that indicate method exits may take the form of return or throw instructions.
+---
+
+### Contents
+- [Execution Traces](https://github.com/spideruci/blinky/wiki/Execution-Traces)
+- [Architecture](#architecture)
+- [External Dependencies](#external-dependencies)
+- [Installation & Usage Instructions](##installation--usage-instructions)
+- [Authors, Contributors, Acknowledgements](https://github.com/spideruci/blinky/wiki/Authors,-Contributors,-Acknowledgements)
+- [License](https://github.com/spideruci/blinky/blob/master/LICENSE.txt)
+
+---
 
 ## ARCHITECTURE
 *More to come.*
@@ -84,19 +96,8 @@ Examples:
 In order to run your Junit test cases with Blinky's instrumentation, use Tacoco (http://github.com/spideruci/tacoco).
 *More to come.*
 
-### [EXECUTION TRACES (.trc) File Format](https://github.com/spideruci/blinky/wiki/EXECUTION-TRACES-(.trc)-File-Format)
+### 
 
-
-### Authors:
-- Vijay Krishna Palepu, vpalepu [at] uci [dot] edu  
-- James A. Jones, jajones [at] uci [dot] edu 
-
-#### Contributors:
-- Yang (Charles) Feng, Ph.D. Student at Spider Lab, UC Irvine 
-    - contributed suite of subject programs to test blinky (commit: [0b78f7f](https://github.com/spideruci/blinky/commit/0b78f7f8eacf53fea0f751648eef1001b6eee261))
-
-### Acknowledgements:
-This work is supported by the National Science Foundation under awards `CAREER CCF-1350837` and `CCF-1116943`.
 
 # LICENSE.txt
 
