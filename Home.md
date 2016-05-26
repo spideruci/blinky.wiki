@@ -28,7 +28,7 @@ Blinky has the capability to log the execution of any source- or byte-code instr
 
 - Application Dependencies:  
   * ASM: Java Bytecode Manipulation And Ananlysis Framework (http://asm.ow2.org/index.html), v5.0  
-    * [ASM API Tracker](http://abi-laboratory.pro/java/tracker/timeline/asm/) -- tracks ASM's API changes to monitor/ensure backward compatibility (Courtesy: <http://abi-laboratory.pro>).
+    * [ASM API Tracker](http://abi-laboratory.pro/java/tracker/timeline/asm/) -- tracks ASM's API changes to monitor/ensure backward compatibility (Courtesy: [Andrey V. Ponomarenko](http://abi-laboratory.pro)).
 - Testing Dependencies:  
   * Junit (http://junit.org) 4.12  
   * Mockito (http://mockito.org) 2.0.46-beta  
