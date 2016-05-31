@@ -33,7 +33,7 @@ Indicates that the instrumentation of a method body has just begun. Following is
 
 Indicates that the probe instructions for a certain instruction have been inserted in the instruction's owner method, as a part of instrumenting the Java method. Following is the format of such an event:
 
-    INSTRUCTION_TYPE,ID,DECL_HOST_ID,LINE_NUMBER,OPCODE,OPERAND1,OPERAND2,OPERAND3;
+    INSTRUCTION_TYPE,ID,DECL_HOST_ID,LINE_NUMBER,BYTECODE_INDEX,OPCODE,OPERAND1,OPERAND2,OPERAND3;
 
 `<INSTRUCTION_TYPE>` is one of the following string literals that gives a human readable indication of the kind of instruction --  
 - `$enter$`
@@ -61,7 +61,8 @@ Indicates that the probe instructions for a certain instruction have been insert
 
 `<ID>` is a unique id assigned to this instruction
 `<DECL_HOST_ID>` is `<ID>` value of a method declaration event -- for a method that contains this instruction  
-`<LINE_NUMBER>` is the actual line number (within a Java source file) of the executed instruction  
+`<LINE_NUMBER>` is the actual line number (within a Java source file) of the actual instruction  
+`<BYTECODE_INDEX>` is the bytecode index of the actual instruction (within a Java class file)  
 `<OPCODE>` is the (byte-code) opcode value of the instruction  
 `<OPERAND1>` is the value of the first operand to the instruction (may be empty or null)  
 `<OPERAND2>` is the value of the second operand to the instruction (may be empty or null)  
