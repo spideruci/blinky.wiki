@@ -71,11 +71,12 @@ Indicates that the probe instructions for a certain instruction have been insert
 
 Represents that a certain instruction just got executed, or is about to be executed. Following is the format of such an event:
 
-    $$$,<ID>,<THREAD_ID>,<TIMESTAMP>,<DYN_HOST_ID>,<INSN_EVENT_ID>,<INSN_EVENT_TYPE>
+    $$$,<ID>,<THREAD_ID>,<TIMESTAMP>,<CALL_DEPTH>,<DYN_HOST_ID>,<INSN_EVENT_ID>,<INSN_EVENT_TYPE>
 
 `< THREAD_ID >` is obtained from the following code snippet: `Thread.currentThread().getId()`. It identifies the thread of execution along which the source code instruction was executed.  
 `<ID>` is a unique id assigned to an instruction execution.  
 `<TIMESTAMP>` is the time at which the instruction was executed.  
+`<CALL_DEPTH>` is the current call depth of the method, within which the instruction is executed.  
 `<INSN_EVENT_ID>` is <ID> value of instruction event that indicates the actual instruction being executed.  
 `<INSN_EVENT_TYPE>` is one of the string literals that gives a human readable indication of the kind of instruction, just as in the case of `<INSTRUCTION_TYPE>` in a instruction event.  
 `<DYN_HOST_ID>` is the dynamically observed system-hashcode for the `this` object *iff* the instruction is executed within a non-static method. This value is computed with the `System.identityHashcode(Object object);` method available in the Java SDK, and may not be the same as the `hashcode()` method available to all objects in Java. In the event of a static method, the name of the owner-class is recorded instead of a numeric hashcode value.
