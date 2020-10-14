@@ -1,6 +1,6 @@
 # Execution Traces
 
-Execution traces are saved in ASCII files ending with the extension `.trc`. Following is a detailed description of the format of the traces in the `.trc` files.
+Execution traces will be shown in your console directly. You need to redirect the output or change the output source code if you want to them to be stored somewhere else.
 
 
 
@@ -10,7 +10,7 @@ Execution traces are saved in ASCII files ending with the extension `.trc`. Foll
 Execution Traces, for software program runs, are stored in trace files or *.trc files. These traces have been tailored for Java programs.
 
 ### Event Types
-Each line in a trace file (.trc) represents one of the three kinds of events:  
+Each line in a trace represents one of the three kinds of events:  
 - Method Declaration Event: this means that the instrumentation of a method body has just begun
 - Instruction Event: this means that probe instructions for a certain instruction have been inserted in the enclosing class file, as a part of instrumenting a Java method.
 - Instruction Execution Event: this means that a certain instruction just got executed, or is about to be executed.
