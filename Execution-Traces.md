@@ -1,3 +1,4 @@
+> _**NOTE**: This file is outdated, some information is incorrect._
 # Execution Traces
 
 Execution traces will be shown in your console directly. You need to redirect the output or change the output source code if you want to them to be stored somewhere else.
@@ -6,8 +7,6 @@ Execution traces will be shown in your console directly. You need to redirect th
 
 # Execution Trace Format
 > _**NOTE**: This format is undergoing constant, minor changes, and as such, is unstable._
-
-Execution Traces, for software program runs, are stored in trace files or *.trc files. These traces have been tailored for Java programs.
 
 ### Event Types
 Each line in a trace represents one of the three kinds of events:  
